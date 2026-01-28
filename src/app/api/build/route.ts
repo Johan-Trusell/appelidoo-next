@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
 
         await db.project.update({
           where: { id: projectId },
-          data: { spec: specResult.spec }
+          data: { spec: JSON.stringify(specResult.spec) }
         })
 
         // ==================== PHASE 2: BUILD ====================
@@ -119,9 +119,9 @@ export async function POST(req: NextRequest) {
         await db.project.update({
           where: { id: projectId },
           data: {
-            status: allPassed ? 'completed' : 'completed',
+            status: 'completed',
             code,
-            evaluation: lastEval,
+            evaluation: JSON.stringify(lastEval),
             iterations: iteration,
             totalCost
           }

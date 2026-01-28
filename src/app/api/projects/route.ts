@@ -6,7 +6,15 @@ export async function GET() {
   const projects = await db.project.findMany({
     orderBy: { createdAt: 'desc' }
   })
-  return NextResponse.json(projects)
+
+  // Parse JSON strings back to objects
+  const parsed = projects.map(p => ({
+    ...p,
+    spec: p.spec ? JSON.parse(p.spec) : null,
+    evaluation: p.evaluation ? JSON.parse(p.evaluation) : null
+  }))
+
+  return NextResponse.json(parsed)
 }
 
 // POST create project

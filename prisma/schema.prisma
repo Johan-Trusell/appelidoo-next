@@ -3,8 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
 }
 
 model Project {
@@ -15,12 +14,12 @@ model Project {
   updatedAt   DateTime @updatedAt
 
   // Build state
-  status      String   @default("created") // created, building, completed, failed
+  status      String   @default("created")
 
   // Generated content
-  spec        Json?
-  code        String?  @db.Text
-  evaluation  Json?
+  spec        String?
+  code        String?
+  evaluation  String?
 
   // Stats
   iterations  Int      @default(0)
