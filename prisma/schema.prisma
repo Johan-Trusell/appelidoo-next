@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Build state
+  status      String   @default("created") // created, building, completed, failed
+
+  // Generated content
+  spec        Json?
+  code        String?  @db.Text
+  evaluation  Json?
+
+  // Stats
+  iterations  Int      @default(0)
+  totalCost   Float    @default(0)
+
+  @@map("projects")
+}

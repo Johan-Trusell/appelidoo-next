@@ -1,0 +1,28 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { db } from '@/lib/db'
+
+// GET all projects
+export async function GET() {
+  const projects = await db.project.findMany({
+    orderBy: { createdAt: 'desc' }
+  })
+  return NextResponse.json(projects)
+}
+
+// POST create project
+export async function POST(req: NextRequest) {
+  const { name, description } = await req.json()
+
+  if (!name) {
+    return NextResponse.json({ error: 'Name required' }, { status: 400 })
+  }
+
+  const project = await db.project.create({
+    data: {
+      name,
+      description: description || `A web app: ${name}`
+    }
+  })
+
+  return NextResponse.json(project)
+}
